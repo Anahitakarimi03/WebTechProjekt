@@ -10,11 +10,12 @@ import jakarta.persistence.Id;
 
 import java.time.LocalDate;
 
+@Entity
 public class PlannerEntry {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    public Long id;
+    private Long id;
 
     private String name;
     private boolean done;
@@ -25,16 +26,15 @@ public class PlannerEntry {
 
     public PlannerEntry() {}
 
-    public PlannerEntry(int id, String name, boolean done, LocalDate dueDate, Priority priority) {
+    public PlannerEntry(String name, boolean done, LocalDate dueDate, Priority priority) {
 
-        this.id = id;
         this.name = name;
         this.done = done ;
         this.dueDate = dueDate;
         this.priority = priority;
     }
 
-    public int getId() { return id; }
+    public Long getId() { return id; }
 
     public void setId(Long id) { this.id = id;}
 
