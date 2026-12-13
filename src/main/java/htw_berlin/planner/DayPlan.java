@@ -8,10 +8,9 @@ import java.time.LocalDate;
 
 /**
  * Tagesplanung für ein bestimmtes Datum:
- * Stimmung, Notizen, Top-5-Prioritäten und Zeitplan.
- * Prioritäten und Zeitplan werden vom Frontend als JSON-Text gespeichert.
+ * Stimmung, Notizen und Gewohnheiten (Wasser, Bewegung, Lesen).
+ * Die Gewohnheiten speichert das Frontend als JSON-Text, z. B. {"water":4,"move":1,"read":0}.
  */
-
 @Entity
 public class DayPlan {
 
@@ -23,11 +22,8 @@ public class DayPlan {
     @Column(length = 4000)
     private String note;
 
-    @Column(length = 4000)
-    private String priorities;
-
-    @Column(length = 8000)
-    private String schedule;
+    @Column(length = 1000)
+    private String habits;
 
     public DayPlan() {}
 
@@ -44,9 +40,6 @@ public class DayPlan {
     public String getNote() { return note; }
     public void setNote(String note) { this.note = note; }
 
-    public String getPriorities() { return priorities; }
-    public void setPriorities(String priorities) { this.priorities = priorities; }
-
-    public String getSchedule() { return schedule; }
-    public void setSchedule(String schedule) { this.schedule = schedule; }
+    public String getHabits() { return habits; }
+    public void setHabits(String habits) { this.habits = habits; }
 }

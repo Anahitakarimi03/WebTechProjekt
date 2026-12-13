@@ -9,6 +9,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 
 @Entity
 public class PlannerEntry {
@@ -23,6 +24,11 @@ public class PlannerEntry {
 
     @Enumerated(EnumType.STRING)
     private Priority priority;
+
+
+    // optionale Uhrzeit (z. B. 14:00) und Stern für die Top 3
+    private LocalTime time;
+    private Boolean starred;
 
     public PlannerEntry() {}
 
@@ -64,4 +70,11 @@ public class PlannerEntry {
     public Priority getPriority() { return priority; }
 
     public void setPriority(Priority priority) { this.priority = priority; }
+
+
+    public LocalTime getTime() { return time; }
+    public void setTime(LocalTime time) { this.time = time; }
+
+    public boolean isStarred() { return starred != null && starred; }
+    public void setStarred(boolean starred) { this.starred = starred; }
 }

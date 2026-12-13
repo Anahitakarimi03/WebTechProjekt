@@ -24,6 +24,8 @@ public class PlannerService {
             entry.setDone(changes.isDone());
             entry.setDueDate(changes.getDueDate());
             entry.setPriority(changes.getPriority());
+            entry.setTime(changes.getTime());
+            entry.setStarred(changes.isStarred());
             return repository.save(entry);
         });
     }
